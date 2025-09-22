@@ -1,0 +1,30 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 182935 - Copy.png" type="Texture" id=3]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 182935.png" type="Texture" id=5]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 183603.png" type="Texture" id=7]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 182608.png" type="Texture" id=10]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 182608 - Copy.png" type="Texture" id=11]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 183104 - Copy.png" type="Texture" id=12]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 183331.png" type="Texture" id=13]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 183104.png" type="Texture" id=14]
+[ext_resource path="res://sprite/character/Screenshot 2025-09-11 183458.png" type="Texture" id=15]
+[ext_resource path="res://Scene/Player.gd" type="Script" id=17]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 10 ), ExtResource( 3 ), ExtResource( 5 ), ExtResource( 12 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 13 ), ExtResource( 7 ), ExtResource( 11 ) ],
+"loop": true,
+"name": "ady",
+"speed": 8.0
+} ]
+
+[node name="Player" type="Node2D"]
+script = ExtResource( 17 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+position = Vector2( 177, 95.5 )
+scale = Vector2( 0.223301, 0.199556 )
+frames = SubResource( 1 )
+animation = "ady"
+[connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]
